@@ -1,0 +1,42 @@
+CURRICULUM VITAE — PLACEHOLDER TEMPLATE
+========================================
+
+Name: [YOUR NAME]
+Location: Nepal
+Email: [YOUR EMAIL]
+Phone: [YOUR PHONE NUMBER]
+LinkedIn: [YOUR LINKEDIN URL]
+Facebook: [YOUR FACEBOOK URL]
+
+PROFILE SUMMARY
+---------------
+Dedicated Educator, Teaching Professional, Business Professional, and Star Director
+with approximately 8 years of teaching experience and approximately 3 years of
+business experience across multiple organizations.
+
+EDUCATION
+---------
+Bachelor's Degree in Education
+Chitwan Balkumari College, Nepal ([GRADUATION YEAR])
+
+EXPERIENCE
+----------
+1. Educator / Teaching Professional (Approximately 8 Years)
+   - Teaching and educational instruction
+   - Student engagement and mentoring
+   - Classroom management
+   - Lesson planning and educational development
+   - Communication and interpersonal skills
+   - Supporting students' academic progress
+
+2. Business Professional / Star Director (Approximately 3 Years)
+   - Business development
+   - Team leadership and coordination
+   - Professional networking
+   - Communication and relationship building
+   - Organizational development
+   - Business growth initiatives
+
+NOTE:
+Replace this placeholder with your actual PDF CV in `public/resume/` and update
+`personalInfo.cv.fileUrl` in `src/data/portfolioData.js`.

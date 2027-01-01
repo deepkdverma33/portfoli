@@ -1,0 +1,39 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <span class="brand-badge">{{ profile.initials|default:"PF" }}</span>
+        <span class="brand-name">{{ profile.full_name|default:"Your Name" }}</span>
+      </div>
+      <p>
+        B.Ed. graduate from Balkumari College, Chitwan. Combining 8+ years in teaching with
+        3+ years of business leadership as a Star Director.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <ul role="list">
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#experience">Career Timeline</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>More</h4>
+      <ul role="list">
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="/admin/">Admin Panel</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; {% now "Y" %} {{ profile.full_name|default:"Your Name" }}. All rights reserved.</p>
+    <p class="footer-note">Built with Django, HTML5, CSS3 &amp; JavaScript</p>
+  </div>
+</footer>

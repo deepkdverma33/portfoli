@@ -1,0 +1,18 @@
+<section class="stats-band" aria-label="Career impact statistics">
+  <div class="container">
+    <div class="stats-grid">
+      {% for stat in stats %}
+      <article class="stat-card reveal" data-delay="{{ forloop.counter0 }}0">
+        <div class="stat-number-row">
+          <span class="stat-value" data-target="{{ stat.value }}">0</span>
+          <span class="stat-suffix">{{ stat.suffix }}</span>
+        </div>
+        <h3 class="stat-label">{{ stat.label }}</h3>
+        {% if stat.sublabel %}
+        <p class="stat-sublabel">{{ stat.sublabel }}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

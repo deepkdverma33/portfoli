@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% include "portfolio/partials/hero.html" %}
+  {% include "portfolio/partials/about.html" %}
+  {% include "portfolio/partials/stats.html" %}
+  {% include "portfolio/partials/experience.html" %}
+  {% include "portfolio/partials/skills.html" %}
+  {% include "portfolio/partials/education.html" %}
+  {% include "portfolio/partials/achievements.html" %}
+  {% include "portfolio/partials/testimonials.html" %}
+  {% include "portfolio/partials/contact.html" %}
+
+  <script id="roles-data" type="application/json">{{ roles_json|safe }}</script>
+  <script id="achievements-data" type="application/json">{{ achievements_json|safe }}</script>
+{% endblock %}

@@ -1,0 +1,55 @@
+<section class="section skills-section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Core Competencies</span>
+      <h2 class="section-title">Skills That Bridge Classroom &amp; Boardroom</h2>
+      <p class="section-subtitle">
+        A versatile blend of pedagogical mastery, executive leadership, and clear communication.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+      {% for group in skills_grouped %}
+      <article class="skill-card reveal" data-delay="{{ forloop.counter0 }}0">
+        <div class="skill-card-header">
+          <span class="skill-icon" aria-hidden="true">
+            {% if group.icon == "graduation" %}
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+            </svg>
+            {% elif group.icon == "briefcase" %}
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+              <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
+            </svg>
+            {% else %}
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"></path>
+            </svg>
+            {% endif %}
+          </span>
+          <div>
+            <h3>{{ group.title }}</h3>
+            <p>{{ group.subtitle }}</p>
+          </div>
+        </div>
+
+        <ul class="skill-list" role="list">
+          {% for skill in group.items %}
+          <li class="skill-item">
+            <div class="skill-row">
+              <span class="skill-name">{{ skill.name }}</span>
+              <span class="skill-pct">{{ skill.proficiency }}%</span>
+            </div>
+            <div class="skill-track" role="progressbar" aria-valuenow="{{ skill.proficiency }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ skill.name }}">
+              <span class="skill-fill" data-width="{{ skill.proficiency }}"></span>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

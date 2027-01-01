@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy: #101B35;
+  --color-royal: #3457D5;
+  --color-soft-white: #F8FAFC;
+  --color-charcoal: #202938;
+  --color-light-grey: #E9EEF5;
+  --color-gold: #D6AD60;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #E9EEF5;
+  --surface-card: #FFFFFF;
+  --text-primary: #101B35;
+  --text-secondary: #202938;
+  --border-subtle: rgba(16, 27, 53, 0.1);
+}
+
+.dark {
+  --bg-primary: #101B35;
+  --bg-secondary: #162241;
+  --surface-card: #202938;
+  --text-primary: #F8FAFC;
+  --text-secondary: #E9EEF5;
+  --border-subtle: rgba(248, 250, 252, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+}
+
+.glass-panel {
+  background: rgba(248, 250, 252, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 27, 53, 0.08);
+}
+
+.dark .glass-panel {
+  background: rgba(32, 41, 56, 0.74);
+  border: 1px solid rgba(233, 238, 245, 0.12);
+}
+
+.glass-navbar {
+  background: rgba(248, 250, 252, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(16, 27, 53, 0.08);
+  box-shadow: 0 10px 30px -15px rgba(16, 27, 53, 0.12);
+}
+
+.dark .glass-navbar {
+  background: rgba(16, 27, 53, 0.88);
+  border-bottom: 1px solid rgba(214, 173, 96, 0.16);
+  box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes meshDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-mesh-drift {
+  animation: meshDrift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-slow,
+  .animate-mesh-drift {
+    animation: none;
+  }
+}

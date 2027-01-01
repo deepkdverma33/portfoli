@@ -1,0 +1,64 @@
+<section class="section experience-section" id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Career Journey</span>
+      <h2 class="section-title">Experience Across Education &amp; Business</h2>
+      <p class="section-subtitle">
+        Over a decade of combined impact—building confident learners in the classroom and
+        driving strategic growth as a business leader.
+      </p>
+    </div>
+
+    <div class="filter-bar reveal" role="tablist" aria-label="Filter experience timeline">
+      <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Roles</button>
+      <button type="button" class="filter-btn" data-filter="education" role="tab" aria-selected="false">Education (8+ yrs)</button>
+      <button type="button" class="filter-btn" data-filter="business" role="tab" aria-selected="false">Business &amp; Leadership (3+ yrs)</button>
+    </div>
+
+    <div class="timeline" id="experienceTimeline">
+      <div class="timeline-track" aria-hidden="true">
+        <div class="timeline-progress" id="timelineProgress"></div>
+      </div>
+
+      {% for exp in experiences %}
+      <article class="timeline-item reveal {% if forloop.counter|divisibleby:2 %}is-right{% else %}is-left{% endif %}" data-category="{{ exp.category }}">
+        <span class="timeline-node {% if exp.category == 'business' %}node-gold{% else %}node-navy{% endif %}" aria-hidden="true"></span>
+        <div class="timeline-card">
+          <div class="timeline-meta">
+            <span class="pill {% if exp.category == 'business' %}pill-gold{% else %}pill-navy{% endif %}">
+              {% if exp.badge %}{{ exp.badge }}{% else %}{{ exp.get_category_display }}{% endif %}
+            </span>
+            <span class="timeline-period">{{ exp.period }}</span>
+          </div>
+
+          <h3 class="timeline-role">{{ exp.role }}</h3>
+          <p class="timeline-org">
+            <strong>{{ exp.organization }}</strong>
+            {% if exp.location %}<span class="meta-dot">•</span> {{ exp.location }}{% endif %}
+          </p>
+          <p class="timeline-summary">{{ exp.summary }}</p>
+
+          {% if exp.highlight_list %}
+          <button
+            type="button"
+            class="expand-btn"
+            aria-expanded="false"
+            aria-controls="exp-details-{{ exp.id }}"
+          >
+            <span>Key Contributions</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"></path>
+            </svg>
+          </button>
+          <ul class="timeline-highlights" id="exp-details-{{ exp.id }}" hidden>
+            {% for point in exp.highlight_list %}
+              <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,67 @@
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">About Me</span>
+      <h2 class="section-title">{{ profile.about_heading|default:"Where Academic Wisdom Meets Executive Leadership" }}</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-story reveal" data-delay="80">
+        {% if profile %}
+          {% for paragraph in profile.about_paragraph_list %}
+            <p class="about-para">{{ paragraph }}</p>
+          {% endfor %}
+        {% else %}
+          <p class="about-para">
+            I am a Bachelor of Education (B.Ed.) graduate from Balkumari College, Chitwan, with
+            roughly eight years in education and three years across business leadership roles including Star Director.
+          </p>
+        {% endif %}
+
+        {% if profile.philosophy_quote %}
+        <blockquote class="philosophy-quote">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>{{ profile.philosophy_quote }}</p>
+        </blockquote>
+        {% endif %}
+      </div>
+
+      <aside class="about-facts reveal" data-delay="160" aria-label="Quick profile facts">
+        <div class="facts-card">
+          <h3 class="facts-heading">At a Glance</h3>
+          <dl class="facts-list">
+            <div class="fact-item">
+              <dt>Degree</dt>
+              <dd>Bachelor of Education (B.Ed.)</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Institution</dt>
+              <dd>Balkumari College, Chitwan</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Teaching Track</dt>
+              <dd>~8 Years Experience</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Business Track</dt>
+              <dd>~3 Years • Star Director</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Location</dt>
+              <dd>{{ profile.location|default:"Chitwan, Nepal" }}</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Languages</dt>
+              <dd>{{ profile.languages|default:"English, Nepali" }}</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Current Focus</dt>
+              <dd>{{ profile.current_focus|default:"Education Leadership & Business Strategy" }}</dd>
+            </div>
+          </dl>
+          <a href="#contact" class="btn btn-outline btn-block">Start a Conversation</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

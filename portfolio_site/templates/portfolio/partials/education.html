@@ -1,0 +1,66 @@
+<section class="section education-section" id="education">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Academic Foundation</span>
+      <h2 class="section-title">Education &amp; Professional Development</h2>
+    </div>
+
+    {% for edu in featured_edu %}
+    <article class="edu-featured reveal">
+      <div class="edu-featured-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          <path d="M22 10v6"></path>
+        </svg>
+      </div>
+      <div class="edu-featured-body">
+        <div class="edu-top-row">
+          <span class="pill pill-gold">Primary Degree</span>
+          <span class="edu-year">{{ edu.year_range }}</span>
+        </div>
+        <h3 class="edu-degree">{{ edu.degree }}</h3>
+        <p class="edu-school">
+          <strong>{{ edu.institution }}</strong>
+          {% if edu.location %} — {{ edu.location }}{% endif %}
+        </p>
+        {% if edu.description %}
+        <p class="edu-desc">{{ edu.description }}</p>
+        {% endif %}
+        {% if edu.tag_list %}
+        <div class="tag-list">
+          {% for tag in edu.tag_list %}
+            <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+
+    {% if certifications %}
+    <div class="cert-grid">
+      {% for cert in certifications %}
+      <article class="cert-card reveal" data-delay="{{ forloop.counter0 }}0">
+        <div class="cert-header">
+          <span class="pill pill-navy">Workshop &amp; Training</span>
+          <span class="edu-year">{{ cert.year_range }}</span>
+        </div>
+        <h3>{{ cert.degree }}</h3>
+        <p class="cert-org">{{ cert.institution }}{% if cert.location %} • {{ cert.location }}{% endif %}</p>
+        {% if cert.description %}
+        <p class="cert-desc">{{ cert.description }}</p>
+        {% endif %}
+        {% if cert.tag_list %}
+        <div class="tag-list">
+          {% for tag in cert.tag_list %}
+            <span class="tag tag-subtle">{{ tag }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
